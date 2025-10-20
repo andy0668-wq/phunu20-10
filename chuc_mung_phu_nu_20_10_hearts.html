@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chào mừng Ngày Phụ nữ Việt Nam 20/10</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: radial-gradient(circle at top left, #ffe9ef 0%, #fff 80%), url('https://www.transparenttextures.com/patterns/watercolor.png');
+      background-size: cover;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 60px 20px 30px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-weight: 800;
+      font-size: clamp(36px, 6vw, 72px);
+      color: #ef4f81;
+      margin-bottom: 10px;
+    }
+
+    .script {
+      font-family: "Great Vibes", cursive;
+      color: #ff6b98;
+      font-size: 1.2em;
+    }
+
+    p.subtitle {
+      color: #5c4a53;
+      font-size: 18px;
+      max-width: 800px;
+      margin: 0 auto 25px;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, #ff6b98, #ef4f81);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 5px;
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
+    .btn.secondary {
+      background: #fff;
+      color: #ef4f81;
+      border: 1px solid #ffd2df;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 30px 20px 60px;
+    }
+
+    .blessing-box {
+      background: #fff;
+      border: 1px dashed #ffd2df;
+      border-radius: 18px;
+      padding: 20px;
+      margin: 0 auto;
+      width: min(800px, 90vw);
+      font-size: 18px;
+      color: #432a35;
+      box-shadow: 0 8px 20px rgba(239,79,129,0.15);
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: #6d5360;
+    }
+
+    /* Floating SVG Hearts (soft pink tone) */
+    .heart {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff6b98"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 0.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>');
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.9;
+      animation: floatUp var(--dur) linear forwards;
+      z-index: 1;
+      filter: drop-shadow(0 2px 4px rgba(255,107,152,0.4));
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(var(--scale)); opacity: 1; }
+      to { transform: translateY(-110vh) scale(calc(var(--scale) * 1.2)); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><span class="script">Chào mừng</span> Ngày Phụ nữ Việt Nam 20/10</h1>
+    <p class="subtitle">Một ngày dịu dàng để gửi lời thương mến – mong những đoá hoa trong lòng bạn luôn nở, bình yên và hạnh phúc.</p>
+    <button class="btn" id="btn-random">💌 Nhận lời chúc ngẫu nhiên</button>
+    <button class="btn secondary" id="btn-copy">📋 Sao chép lời chúc</button>
+  </header>
+
+  <main>
+    <div class="blessing-box" id="blessing">Hãy bấm “Nhận lời chúc ngẫu nhiên” để bắt đầu nhé.</div>
+  </main>
+
+  <footer>Lời chúc sưu tầm &amp; biên soạn • Tặng những người phụ nữ ta trân quý.</footer>
+
+  <script>
+    const LOI_CHUC = [
+      "Chúc bạn luôn giữ trong tim mình một khoảng trời dịu dàng — nơi những mệt mỏi hóa thành mây bay, và chỉ còn lại những điều khiến lòng ta muốn mỉm cười thật khẽ.",
+      "Mong bạn mãi là người khiến thế giới này trở nên ấm áp hơn, chỉ bằng sự hiện diện bình yên của mình — như tia nắng cuối ngày len qua khung cửa, chẳng nói gì mà vẫn khiến ai đó thấy lòng nhẹ tênh.",
+      "Có những người chẳng cần làm điều gì lớn lao, chỉ cần tồn tại thôi cũng khiến người khác muốn sống tốt hơn. Tôi mong bạn mãi là người như thế — dịu dàng mà vững vàng, nhỏ bé mà rực rỡ.",
+      "Chúc bạn an yên giữa những đổi thay của cuộc đời, như một bông hoa nhỏ vẫn nở giữa cơn mưa, chẳng khoe sắc nhưng lại khiến người ta dừng bước để ngắm nhìn.",
+      "Mong bạn luôn tìm thấy niềm vui trong những điều tưởng như bé nhỏ — tách trà ấm, một bản nhạc cũ, hay ánh nhìn vô tình chạm nhau giữa phố đông. Vì đôi khi, hạnh phúc chẳng ở đâu xa."
+    ];
+
+    const blessingEl = document.getElementById("blessing");
+    const btnRandom = document.getElementById("btn-random");
+    const btnCopy = document.getElementById("btn-copy");
+
+    btnRandom.addEventListener("click", () => {
+      const pick = LOI_CHUC[Math.floor(Math.random() * LOI_CHUC.length)];
+      blessingEl.textContent = pick;
+    });
+
+    btnCopy.addEventListener("click", async () => {
+      const text = blessingEl.textContent.trim();
+      if (!text || text.startsWith("Hãy bấm")) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        btnCopy.textContent = "✅ Đã sao chép";
+        setTimeout(() => (btnCopy.textContent = "📋 Sao chép lời chúc"), 1500);
+      } catch {
+        alert("Trình duyệt không cho phép sao chép tự động.");
+      }
+    });
+
+    function spawnHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.setProperty("--dur", 6 + Math.random() * 6 + "s");
+      heart.style.setProperty("--scale", (0.8 + Math.random() * 0.8).toFixed(2));
+      document.body.appendChild(heart);
+      heart.addEventListener("animationend", () => heart.remove());
+    }
+    setInterval(spawnHeart, 400);
+  </script>
+</body>
+</html>
